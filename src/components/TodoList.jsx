@@ -16,7 +16,11 @@ export default function TodoList({
   editInputRef
 }) {
   return (
-    <ul className="todo-list">
+    <ul className="todo-list" onClick={e => {
+      if (openId !== null && !e.target.closest('.item-actions')) {
+        setOpenId(null)
+      }
+    }}>
       {todos.map(todo => (
         <TodoItem
           key={todo.id}

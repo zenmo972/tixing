@@ -19,7 +19,7 @@ export function useTodos() {
   useEffect(() => {
     const interval = setInterval(() => {
       setTodos(prev => prev.map(t => {
-        if (!t.timer.last) return t
+        if (!t.timer.last || t.done) return t
         const elapsed = Date.now() - t.timer.last
         if (elapsed > 600000) {
           return { ...t, timer: { elapsed: t.timer.elapsed, last: null } }
@@ -40,7 +40,18 @@ export function useTodos() {
   }
 
   function toggleTodo(id) {
-    setTodos(prev => prev.map(t => t.id === id ? { ...t, done: !t.done } : t))
+    setTodos(prev => prev.map(t => {
+      if (t.id !== id) return t
+      const nextDone = !t.done
+      if (nextDone && t.timer.last) {
+        return {
+          ...t,
+          done: true,
+          timer: { elapsed: t.timer.elapsed + Date.now() - t.timer.last, last: null }
+        }
+      }
+      return { ...t, done: nextDone }
+    }))
   }
 
   function removeTodo(id) {
@@ -53,7 +64,7 @@ export function useTodos() {
 
   function toggleTimer(id) {
     setTodos(prev => prev.map(t => {
-      if (t.id !== id) return t
+      if (t.id !== id || t.done) return t
       if (t.timer.last) {
         return { ...t, timer: { elapsed: t.timer.elapsed + Date.now() - t.timer.last, last: null } }
       }

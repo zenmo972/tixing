@@ -9,7 +9,7 @@
     "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\"",
     "icon": "node scripts/generate-icon.mjs",
     "build": "vite build",
-    "dist": "npm run icon && vite build && electron-builder --win",
+    "dist": "npm run icon && vite build && electron-packager . Tixing --platform=win32 --arch=x64 --out=release --icon=build/icon.ico --overwrite --prune=true",
     "preview": "vite preview"
   },
   "keywords": [],
@@ -19,8 +19,6 @@
     "@ant-design/icons": "^6.2.5",
     "@vitejs/plugin-react": "^6.0.2",
     "concurrently": "^10.0.3",
-    "electron": "^42.3.3",
-    "electron-reload": "^2.0.0-alpha.1",
     "less": "^4.6.4",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
@@ -29,31 +27,14 @@
   },
   "build": {
     "appId": "com.tixing.app",
-    "productName": "Tixing",
-    "files": [
-      "dist/**/*",
-      "electron/**/*",
-      "package.json"
-    ],
-    "directories": {
-      "output": "release"
-    },
-    "win": {
-      "target": "nsis",
-      "icon": "build/icon.ico"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico",
-      "installerHeaderIcon": "build/icon.ico",
-      "createDesktopShortcut": true
-    }
+    "productName": "Tixing"
   },
   "devDependencies": {
+    "electron": "^42.3.3",
+    "electron-builder": "^25.1.8",
+    "electron-packager": "^17.1.2",
+    "electron-reload": "^2.0.0-alpha.1",
     "nodemon": "^3.1.14",
-    "png-to-ico": "^3.0.1",
-    "electron-builder": "^25.1.8"
+    "png-to-ico": "^3.0.1"
   }
 }

@@ -1,0 +1,39 @@
+@import './variables.less';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  -webkit-app-region: no-drag;
+  user-select: none;
+  background: transparent;
+}
+
+html, body {
+  border-radius: 16px;
+  overflow: hidden;
+  background: transparent;
+}
+
+html.collapsed, html.collapsed body {
+  border-radius: 30px;
+}
+
+#root {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.todo-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+  background: @scrollbar-bg;
+  border-radius: 2px;
+}

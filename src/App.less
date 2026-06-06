@@ -1,0 +1,243 @@
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, var(--bg-start, @bg-start) 0%, var(--bg-end, @bg-end) 100%);
+  color: var(--text-primary, @text-primary);
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.title-bar {
+  -webkit-app-region: drag;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 8px;
+}
+
+.title-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.title-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--btn-hover, @text-secondary);
+  letter-spacing: 1px;
+}
+
+.title-btn {
+  -webkit-app-region: no-drag;
+  background: none;
+  border: none;
+  color: @text-muted;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-btn:hover {
+  background: color-mix(in srgb, var(--btn-hover, @btn-hover) 15%, transparent);
+  color: var(--btn-hover, @btn-hover);
+}
+
+.close-btn:hover {
+  background: fade(@del-color, 10%);
+  color: @del-color;
+}
+
+.todo-input {
+  display: flex;
+  gap: 8px;
+  padding: 8px 20px 16px;
+}
+
+.todo-input input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid @border;
+  border-radius: @border-radius;
+  font-size: 14px;
+  outline: none;
+  background: @input-bg;
+  color: var(--text-primary, @text-primary);
+  transition: border-color 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.todo-input input::placeholder {
+  color: @text-placeholder;
+}
+
+.todo-input input:focus {
+  border-color: var(--btn-bg, @border-focus);
+  background: @input-focus-bg;
+}
+
+.todo-input button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: @border-radius;
+  background: var(--btn-bg, @btn-bg);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.todo-input button:hover {
+  background: var(--btn-hover, @btn-hover);
+}
+
+.todo-list {
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  padding: 0 16px;
+  overflow-y: auto;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  background: @item-bg;
+  border-radius: @border-radius-item;
+  transition: all 0.2s;
+}
+
+.todo-list li:hover {
+  background: @item-hover;
+  transform: translateY(-1px);
+}
+
+.todo-list li.done {
+  opacity: 0.55;
+}
+
+.todo-list li.timer-running {
+  background: color-mix(in srgb, var(--timer-running, @timer-running) 10%, transparent);
+}
+
+.todo-list li.done .todo-text {
+  text-decoration: line-through;
+  color: @text-muted;
+}
+
+.todo-text {
+  flex: 1;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 0;
+  -webkit-app-region: no-drag;
+}
+
+.timer-area {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.timer-display {
+  font-size: 12px;
+  color: @text-muted;
+  font-variant-numeric: tabular-nums;
+  min-width: 48px;
+  text-align: right;
+}
+
+.timer-display.running {
+  color: var(--timer-running, @timer-running);
+}
+
+.footer {
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+  color: @text-placeholder;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 2px solid @border-focus;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: @input-focus-bg;
+  color: @text-primary;
+  -webkit-app-region: no-drag;
+}
+
+.item-actions {
+  position: relative;
+  -webkit-app-region: no-drag;
+}
+
+.more-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 2px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+li:hover .more-btn {
+  opacity: 1;
+}
+
+.dot-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dot-icon span {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: @text-muted;
+}
+
+.item-menu {
+  display: flex;
+  gap: 2px;
+}
+
+.item-menu button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--btn-hover, @text-secondary);
+  display: flex;
+  align-items: center;
+  transition: all 0.15s;
+}
+
+.item-menu button:hover {
+  background: color-mix(in srgb, var(--btn-hover, @btn-hover) 12%, transparent);
+  color: var(--btn-hover, @btn-hover);
+}
